@@ -23,7 +23,6 @@
             max-width: 400px;
             text-align: center;
         }
-        h1 { color: #333; margin-bottom: 20px; }
         input {
             width: 90%;
             padding: 12px;
@@ -41,25 +40,25 @@
             cursor: pointer;
             font-weight: bold;
         }
-        button:hover { background-color: #e6254c; }
-        #result { margin-top: 20px; word-break: break-all;}
-        a.btn-download {
+        #result { margin-top: 20px; }
+        .btn-download {
             background: #25f4ee; 
             color: black; 
             padding: 10px 20px; 
             text-decoration: none; 
             border-radius: 5px;
             display: inline-block;
+            font-weight: bold;
+            margin-top: 10px;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>TikTok Downloader</h1>
-    <p>Masukkan Link Video:</p>
-    <input type="text" id="urlInput" placeholder="https://www.tiktok.com/..." />
-    <button onclick="downloadVideo()">Download</button>
+    <h2>TikTok Downloader</h2>
+    <input type="text" id="urlInput" placeholder="Tempel Link TikTok Disini..." />
+    <button onclick="downloadVideo()">Download MP4</button>
     <div id="result"></div>
 </div>
 
@@ -72,32 +71,34 @@
             alert("Harap masukkan link dulu!");
             return;
         }
-        resultDiv.innerHTML = "Sedang mencari video...";
+        resultDiv.innerHTML = "Sedang memproses...";
 
-        // --- BAGIAN INI NANTI KITA ISI API KEY ---
-        const apiKey = 'API_KEY_ANDA'; 
-        // ----------------------------------------
-
+        // KUNCI ANDA SUDAH SAYA MASUKKAN DI SINI:
+        const apiKey = '7a8d839d0dmsh5e778a7aecdf8aep1e7922jsnca9a2ba4b602'; 
+        
         const options = {
             method: 'GET',
             headers: {
                 'x-rapidapi-key': apiKey,
-                'x-rapidapi-host': 'tiktok-downloader-download-tiktok-videos-without-watermark.p.rapidapi.com'
+                'x-rapidapi-host': 'tiktok-video-no-watermark2.p.rapidapi.com'
             }
         };
 
         try {
-            const response = await fetch(`https://tiktok-downloader-download-tiktok-videos-without-watermark.p.rapidapi.com/vid/index?url=${inputUrl}`, options);
+            const response = await fetch(`https://tiktok-video-no-watermark2.p.rapidapi.com/?url=${inputUrl}&hd=1`, options);
             const data = await response.json();
             
-            if(data.video && data.video.length > 0) {
-                resultDiv.innerHTML = `<br><a href="${data.video[0]}" target="_blank" class="btn-download">Download MP4</a>`;
+            if(data.data && data.data.play) {
+                resultDiv.innerHTML = `
+                    <p>Sukses!</p>
+                    <a href="${data.data.play}" target="_blank" class="btn-download">Download Video</a>
+                `;
             } else {
-                resultDiv.innerHTML = "Video tidak ditemukan atau link salah.";
+                resultDiv.innerHTML = "Gagal. Link mungkin salah atau diprivate.";
             }
         } catch (error) {
             console.error(error);
-            resultDiv.innerHTML = "Gagal mengambil data. (Cek API Key)";
+            resultDiv.innerHTML = "Error sistem.";
         }
     }
 </script>
